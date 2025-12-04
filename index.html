@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ToT Raid Trainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { margin:0; font-family: Arial; background:#0b1020; color:white; text-align:center; }
+.container { max-width:600px; margin:auto; padding:20px; }
+button { display:block; width:100%; padding:15px; margin:10px 0; font-size:18px; border:none; border-radius:10px; background:#1f3b73; color:white; cursor:pointer; }
+button:hover { background:#3058a6; }
+.correct { background:#1f7a3f !important; }
+.wrong { background:#7a1f1f !important; }
+.hidden { display:none; }
+h1 { color:#00c8ff; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Throne of Thunder Trainer</h1>
+
+<div id="menu">
+<button onclick="startGame()">START TEST</button>
+</div>
+
+<div id="quiz" class="hidden">
+<h2 id="question"></h2>
+<div id="answers"></div>
+</div>
+
+<div id="result" class="hidden">
+<h2 id="score"></h2>
+<button onclick="location.reload()">PLAY AGAIN</button>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+  {
+    q: "Jin'rokh: Where do you stand during Lightning Storm?",
+    a: ["In puddle", "Anywhere", "Out of water", "On tank"],
+    c: 2
+  },
+  {
+    q: "Horridon: What is DPS priority?",
+    a: ["Boss", "Adds", "Random", "Tail"],
+    c: 1
+  },
+  {
+    q: "Council: Troll becomes big and dark. What now?",
+    a: ["Ignore", "Swap", "Stack", "Spread"],
+    c: 1
+  },
+  {
+    q: "Tortos: How do you stop wipe breath?",
+    a: ["Heal", "Kick turtle", "Hide", "Run"],
+    c: 1
+  },
+  {
+    q: "Megaera: What do you do in Rampage?",
+    a: ["Spread", "Stack", "Run", "Stop"],
+    c: 1
+  },
+  {
+    q: "Ji-Kun: What during Down Draft?",
+    a: ["Run away", "Run to boss", "Jump", "AFK"],
+    c: 1
+  },
+  {
+    q: "Durumu: Maze safety rule?",
+    a: ["AFK", "Touch fog", "Follow safe gap", "Jump"],
+    c: 2
+  },
+  {
+    q: "Primordius: Best mutation count?",
+    a: ["2", "3", "5", "10"],
+    c: 2
+  },
+  {
+    q: "Dark Animus: Biggest rule?",
+    a: ["AOE", "Single target", "Ignore boss", "Pull all"],
+    c: 1
+  },
+  {
+    q: "Iron Qon: Ice phase casters?",
+    a: ["Cast", "Stop casting", "Blink", "Stack"],
+    c: 1
+  },
+  {
+    q: "Lei Shen: Transition rule?",
+    a: ["Middle", "Assigned corner", "Boss", "Jump"],
+    c: 1
+  },
+  {
+    q: "Ra-den: Vita handling?",
+    a: ["Random", "Strict rotation", "Stack", "Ignore"],
+    c: 1
+  }
+];
+
+let index = 0;
+let score = 0;
+
+function startGame() {
+  index = 0;
+  score = 0;
+  document.getElementById("menu").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = questions[index];
+  document.getElementById("question").innerText = q.q;
+  const box = document.getElementById("answers");
+  box.innerHTML = "";
+
+  q.a.forEach((ans, i) => {
+    const btn = document.createElement("button");
+    btn.innerText = ans;
+    btn.onclick = () => answer(i, btn);
+    box.appendChild(btn);
+  });
+}
+
+function answer(choice, btn) {
+  const correct = questions[index].c;
+  const buttons = document.querySelectorAll("#answers button");
+
+  buttons.forEach(b => b.disabled = true);
+
+  if (choice === correct) {
+    btn.classList.add("correct");
+    score++;
+  } else {
+    btn.classList.add("wrong");
+    buttons[correct].classList.add("correct");
+  }
+
+  setTimeout(next, 800);
+}
+
+function next() {
+  index++;
+  if (index >= questions.length) {
+    endGame();
+  } else {
+    loadQuestion();
+  }
+}
+
+function endGame() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("score").innerText =
+    "Score: " + score + " / " + questions.length;
+}
+
+</script>
+</body>
+</html>
